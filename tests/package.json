@@ -1,10 +1,13 @@
 {
   "name": "tests",
   "version": "1.0.0",
-  "description": "",
+  "description": "Playwright end-to-end tests for reed-beat-sampler (single-page WAV verification + multi-tab handoff)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node e2e.mjs",
+    "e2e": "node e2e.mjs",
+    "handoff": "node handoff.mjs",
+    "screenshot": "node screenshot.mjs"
   },
   "keywords": [],
   "author": "",

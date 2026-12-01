@@ -11,7 +11,28 @@
       <p class="subtitle">
         两支等幅正弦簧音叠加产生拍音；试听中可调整簧片 B 的频率，换频按原相位接续。
         点“留样 2 秒”录下实际合成声并导出 WAV，录音期间的换频会连同 WAV 样点号一并记录。
+        同一浏览器打开多个同源调音页时，同一时刻只有一页发声：新页点“开始试听”可申请接管，
+        原页完成当前留样归档后停声交接；等候期间仍可调 B，交接前可取消。
       </p>
+
+      <section class="panel" id="handoffPanel">
+        <h2>试听交接（多调音页）<span id="roleBadge" class="role-badge role-idle">未试听</span></h2>
+        <div id="handoffBanner" class="handoff-banner" hidden>
+          <p id="handoffText" class="handoff-text" role="status" aria-live="polite"></p>
+          <div class="buttons">
+            <button id="cancelHandoff" class="danger" type="button">取消接管申请</button>
+          </div>
+        </div>
+        <p id="handoffNotice" class="handoff-notice" role="alert" hidden></p>
+        <p id="peerHint" class="hint">未检测到其他同源调音页。</p>
+        <ul class="handoff-rules">
+          <li>同一浏览器的同源调音页共用一个“发声权”：任何时刻最多一页出声，避免两页拍音叠加混淆。</li>
+          <li>在新页点“开始试听”即申请接管：新页音频先静默就绪；原页若正在留样，会等这 2 秒归档完成再交接。</li>
+          <li>一轮申请最多交给一页；未获准的页会收到明确提示，不会发声。</li>
+          <li>等候期间可继续调整本页簧片 B；点“取消接管申请”或关闭申请页，原页继续响。</li>
+          <li>原页关闭或刷新后，其余页可直接重新开始试听，或由等待中的申请页自动接管。</li>
+        </ul>
+      </section>
 
       <section class="panel">
         <h2>1. 簧片频率</h2>
